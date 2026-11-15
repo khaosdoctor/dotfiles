@@ -81,7 +81,8 @@
       "menu": "on-click",
       "menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
       "menu-actions": {
-        "shutdown": "systemctl poweroff -ff",
+        // Same chain as the Hyprland SUPER+Q bind: -ff skips sync and unmount, so do them first
+        "shutdown": "sudo sync; sudo umount -a -t nfs4,fuse.sshfs,fuse.rclone,fuseblk,ext4; sudo sync; sudo systemctl poweroff -ff",
         "reboot": "systemctl reboot",
         "suspend": "systemctl suspend",
         "logout": "hyprctl dispatch 'hl.dsp.exit()'",
@@ -316,7 +317,8 @@
       "menu": "on-click",
       "menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
       "menu-actions": {
-        "shutdown": "systemctl poweroff",
+        // Same chain as the Hyprland SUPER+Q bind: plain poweroff resets the CPU on this board
+        "shutdown": "sudo sync; sudo umount -a -t nfs4,fuse.sshfs,fuse.rclone,fuseblk,ext4; sudo sync; sudo systemctl poweroff -ff",
         "reboot": "systemctl reboot",
         "suspend": "systemctl suspend",
         "logout": "hyprctl dispatch 'hl.dsp.exit()'",
