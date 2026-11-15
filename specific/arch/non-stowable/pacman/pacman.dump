@@ -155,6 +155,9 @@ mdformat
 mesa-utils
 mise
 mkcert
+mkinitcpio-dropbear
+mkinitcpio-netconf
+mkinitcpio-utils
 moreutils
 mtr
 ncdu
