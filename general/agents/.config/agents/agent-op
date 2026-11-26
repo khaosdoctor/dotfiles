@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# op for agents: uses the Agents-vault service account when its token exists (works with 1Password locked),
+# else falls back to desktop integration. 10s timeout so a locked app fails fast instead of hanging.
+# The token is per machine and never committed: ~/.config/agents/op-token, mode 600.
+set -euo pipefail
+TOKEN_FILE="$HOME/.config/agents/op-token"
+if [[ -r $TOKEN_FILE ]]; then
+  export OP_SERVICE_ACCOUNT_TOKEN="$(<"$TOKEN_FILE")"
+fi
+timeout 10 op "$@" || { echo "agent-op: 'op $*' failed (no token and 1Password locked?)" >&2; exit 1; }
