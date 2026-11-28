@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# headersHelper for Obsidian Local REST API MCP servers: prints the auth header as JSON.
+# Token comes from the 1Password Agents vault via agent-op, so nothing lands in config files.
+# Usage: obsidian-mcp-headers 'op://Agents/<item-id>/<field>'
+set -euo pipefail
+[[ -n ${1:-} ]] || { echo "usage: obsidian-mcp-headers op://Agents/<item>/<field>" >&2; exit 1; }
+TOKEN=$("$HOME/.config/agents/agent-op" read "$1")
+jq -n --arg t "$TOKEN" '{Authorization: ("Bearer " + $t)}'
