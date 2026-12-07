@@ -6,7 +6,10 @@
 [[ssh-keys]]
 item = "Turing Safer - 4096"
 
-# base user.signingkey in ~/.gitconfig, shared with neumann
+[[ssh-keys]]
+item = "Turing Safer - 4096"
+
+# git commit signing key (user.signingkey), shared with neumann
 [[ssh-keys]]
 item = "Newmann Arch ED25519"
 

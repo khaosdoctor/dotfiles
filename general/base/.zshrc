@@ -145,3 +145,7 @@ fpath+=~/.zfunc
 
 # bun completions
 [ -s "/Users/khaosdoctor/.bun/_bun" ] && source "/Users/khaosdoctor/.bun/_bun"
+
+eval "$(atuin init zsh)"
+
+. "$HOME/.local/share/../bin/env"

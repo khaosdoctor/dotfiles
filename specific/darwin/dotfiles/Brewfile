@@ -242,10 +242,15 @@ cask "bambu-studio"
 cask "claude"
 # Web browser
 cask "firefox"
+# Monospaced coding typeface with ligatures and Nerd Fonts icons
 cask "font-cascadia-code-nf"
+# Cascadia Code patched with Nerd Fonts developer icons
 cask "font-caskaydia-cove-nerd-font"
+# Fira Code patched with Nerd Fonts developer icons
 cask "font-fira-code-nerd-font"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Monospaced programming font inspired by Minecraft lettering
 cask "font-monocraft"
 # 3D parametric modeller
 cask "freecad"
@@ -269,8 +274,6 @@ cask "ollama-app"
 cask "orcaslicer"
 # Client for Proton Drive
 cask "proton-drive"
-# Client for Proton Mail and Proton Calendar
-cask "proton-mail"
 # VPN client focusing on security
 cask "protonvpn"
 cask "qlimagesize"

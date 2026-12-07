@@ -108,7 +108,7 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "sonnet",
   "hooks": {
     "PostCompact": [
       {
@@ -171,6 +171,15 @@
             "command": "command -v atuin >/dev/null && atuin hook claude-code || true"
           }
         ]
+      },
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/atuin hook claude-code"
+          }
+        ]
       }
     ],
     "SessionStart": [
@@ -213,6 +222,15 @@
             "command": "command -v atuin >/dev/null && atuin hook claude-code || true"
           }
         ]
+      },
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/atuin hook claude-code"
+          }
+        ]
       }
     ],
     "PostToolUseFailure": [
@@ -222,6 +240,15 @@
           {
             "type": "command",
             "command": "command -v atuin >/dev/null && atuin hook claude-code || true"
+          }
+        ]
+      },
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/atuin hook claude-code"
           }
         ]
       }
@@ -411,7 +438,7 @@
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
   "editorMode": "vim",
-  "verbose": true,
+  "verbose": false,
   "preferredNotifChannel": "notifications_disabled",
   "autoCompactEnabled": true,
   "switchModelsOnFlag": true,

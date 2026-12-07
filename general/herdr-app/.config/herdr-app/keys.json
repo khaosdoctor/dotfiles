@@ -76,7 +76,17 @@
     "ctrl-alt-]": "agent.next",
     "ctrl-alt-shift-[": "space.prev",
     "ctrl-alt-shift-]": "space.next",
-    "alt-g": { "command": "terminal.open", "args": { "argv": ["lazygit"], "name": "lazygit" } }
+    "alt-g": {
+      "command": "terminal.open",
+      "args": {
+        "argv": [
+          "lazygit"
+        ],
+        "name": "lazygit"
+      }
+    },
+    "ctrl-shift-m": "mod.open:company-music",
+    "cmd-alt-t": "mod.open:auto-title"
   },
   "terminal": {
     "cmd-f": "terminal.search",
@@ -88,6 +98,75 @@
     "alt-backspace": "send:\u0017",
     "cmd-left": "send:\u0001",
     "cmd-right": "send:\u0005",
-    "cmd-backspace": "send:\u0015"
+    "cmd-backspace": "send:\u0015",
+    "ctrl-shift-m": "mod.open:company-music"
+  },
+  "layout:omarchy": {
+    "f2": "omarchy-dialog.rename-tab",
+    "shift-f2": "omarchy-dialog.rename-space",
+    "ctrl-shift-/": "mod.open:omarchy-keys",
+    "ctrl-shift-?": "mod.open:omarchy-keys",
+    "ctrl-shift-p": "mod.open:omarchy-palette",
+    "ctrl-,": "mod.open:omarchy-settings",
+    "ctrl-shift-m": "mod.open:omarchy-mod-manager",
+    "super-ctrl-space": "omarchy-bar.next-wallpaper",
+    "super-ctrl-w": "omarchy-bar.next-wallpaper",
+    "super-ctrl-shift-space": "mod.open:omarchy-themes",
+    "super-ctrl-t": "mod.open:omarchy-themes",
+    "super-k": "mod.open:omarchy-keys",
+    "alt-enter": "pane.split:right",
+    "alt-shift-enter": "pane.split:down",
+    "alt-1": "tab.select:1",
+    "alt-2": "tab.select:2",
+    "alt-3": "tab.select:3",
+    "alt-4": "tab.select:4",
+    "alt-5": "tab.select:5",
+    "alt-6": "tab.select:6",
+    "alt-7": "tab.select:7",
+    "alt-8": "tab.select:8",
+    "alt-9": "tab.select:9",
+    "alt-left": "tab.prev",
+    "alt-right": "tab.next",
+    "alt-up": "space.prev",
+    "alt-down": "space.next",
+    "alt-shift-left": "omarchy-tabs.tab-prev",
+    "alt-shift-right": "omarchy-tabs.tab-next",
+    "alt-shift-up": "agent.prev",
+    "alt-shift-down": "agent.next",
+    "ctrl-left": "pane.go:left",
+    "ctrl-right": "pane.go:right",
+    "ctrl-up": "pane.go:up",
+    "ctrl-down": "pane.go:down",
+    "super-return": "terminal.open",
+    "super-w": "omarchy-close.pane",
+    "ctrl-shift-w": "omarchy-close.tab",
+    "ctrl-shift-x": "omarchy-close.pane",
+    "super-f": "pane.zoom",
+    "super-c": "terminal.copy",
+    "super-v": "terminal.paste",
+    "super-alt-space": "mod.open:omarchy-palette",
+    "super-shift-space": "layout.toggle:topbar",
+    "ctrl-alt-shift-t": "omarchy-tabs.reopen",
+    "ctrl-shift-k": "mod.open:omarchy-picker"
+  },
+  "layout:office": {
+    "ctrl-shift-i": "layout.toggle:office"
+  },
+  "layout:factory": {
+    "cmd-shift-h": {
+      "command": "layout.select",
+      "args": {
+        "stack": "main-stack",
+        "child": "home"
+      }
+    },
+    "cmd-shift-j": {
+      "command": "layout.select",
+      "args": {
+        "stack": "main-stack",
+        "child": "work"
+      }
+    },
+    "cmd-b": "factory-status.toggle-sidebar"
   }
 }
