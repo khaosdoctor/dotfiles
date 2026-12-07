@@ -2,13 +2,11 @@
 # sshd gives up after ~6 attempts, so offering every key breaks logins.
 # Keys not listed stay in the vault, the agent just doesn't offer them.
 
+# Turing login + git commit signing key (user.signingkey in ~/.gitconfig.local)
 [[ssh-keys]]
-item = "Turing ED25"
+item = "Turing Safer - 4096"
 
-[[ssh-keys]]
-item = "Turing SSH RSA/ECDSA"
-
-# git commit signing key (user.signingkey), shared with neumann
+# base user.signingkey in ~/.gitconfig, shared with neumann
 [[ssh-keys]]
 item = "Newmann Arch ED25519"
 
