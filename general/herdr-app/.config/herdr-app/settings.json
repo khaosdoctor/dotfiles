@@ -5,8 +5,9 @@
   },
   "font": "CaskaydiaCove Nerd Font Mono",
   "font_ligatures": false,
-  "minimum_contrast": 1.1,
+  "minimum_contrast": 1.6,
   "option_as_alt": "auto",
   "theme": "catppuccin-mocha",
+  "appearance": "dark",
   "musicbox": false
 }
