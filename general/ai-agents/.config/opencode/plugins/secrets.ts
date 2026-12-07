@@ -13,13 +13,18 @@
 // (>= 1.18.29) calls `server()` and edits the config object (camelCase keys).
 
 import { spawn } from "node:child_process"
+import { homedir } from "node:os"
+import { join } from "node:path"
 
 const OP = "op"
+// Service-account wrapper for the Agents vault; works while 1Password is locked.
+const AGENT_OP = join(homedir(), ".config", "agents", "agent-op")
 const GOOGLE_MCPS = ["gmail", "gdrive", "gcalendar"]
+const BIFROST_MCPS = ["coolify", "gitlab", "github", "logflix", "context7", "cloudflare", "obsidian-brainz", "obsidian-default"]
 
-function opRead(ref: string): Promise<string> {
+function opRead(ref: string, bin = OP): Promise<string> {
   return new Promise((resolve) => {
-    const proc = spawn(OP, ["read", "--no-newline", ref], { stdio: ["ignore", "pipe", "ignore"] })
+    const proc = spawn(bin, ["read", "--no-newline", ref], { stdio: ["ignore", "pipe", "ignore"] })
     let out = ""
     proc.stdout.on("data", (chunk) => (out += chunk))
     proc.on("error", () => resolve(""))
@@ -31,7 +36,7 @@ async function readSecrets() {
   return {
     gcpId: await opRead("op://Private/Opencode MCP GCP connection/username"),
     gcpSecret: await opRead("op://Private/Opencode MCP GCP connection/credential"),
-    coolify: await opRead("op://Private/Claude Neumann Coolify MCP Token/password"),
+    bifrost: await opRead("op://Agents/Tools Only Virtual Key - Bifrost/credential", AGENT_OP),
   }
 }
 
@@ -39,8 +44,9 @@ export default {
   id: "secrets",
 
   async setup(ctx: any) {
-    const { gcpId, gcpSecret, coolify } = await readSecrets()
+    const { gcpId, gcpSecret, bifrost } = await readSecrets()
     if (!gcpId || !gcpSecret) console.warn("secrets: 1Password did not return the Google client id/secret (vault locked or item renamed)")
+    if (!bifrost) console.warn("secrets: 1Password did not return the Bifrost virtual key")
 
     await ctx.mcp.transform((editor: any) => {
       const googleNames = gcpId && gcpSecret ? GOOGLE_MCPS : []
@@ -52,11 +58,13 @@ export default {
         })
       }
 
-      if (!coolify) return
-      editor.update("coolify", (server: any) => {
-        if (!server.headers) return
-        server.headers.Authorization = `Bearer ${coolify}`
-      })
+      const bifrostNames = bifrost ? BIFROST_MCPS : []
+      for (const name of bifrostNames) {
+        editor.update(name, (server: any) => {
+          if (!server.headers) return
+          server.headers.Authorization = `Bearer ${bifrost}`
+        })
+      }
     })
   },
 
@@ -69,7 +77,7 @@ export default {
 
     return {
       config: async (config: any) => {
-        const { gcpId, gcpSecret, coolify } = await readSecrets()
+        const { gcpId, gcpSecret, bifrost } = await readSecrets()
 
         // Google Workspace OAuth client — one client, three MCP servers.
         if (gcpId && gcpSecret) {
@@ -83,14 +91,17 @@ export default {
         }
         if (!gcpId || !gcpSecret) log("1Password did not return the Google client id/secret (vault locked or item renamed)")
 
-        // Coolify remote MCP bearer token.
-        if (!coolify) return
-        if (!config.mcp?.coolify?.headers) {
-          log("Coolify MCP entry has no headers object; token not applied")
+        // Bifrost virtual key, shared by every Bifrost-routed MCP server.
+        if (!bifrost) {
+          log("1Password did not return the Bifrost virtual key")
           return
         }
-        config.mcp.coolify.headers.Authorization = `Bearer ${coolify}`
-        log("resolved Coolify MCP token from 1Password")
+        for (const name of BIFROST_MCPS) {
+          const server = config.mcp?.[name]
+          if (!server?.headers) continue
+          server.headers.Authorization = `Bearer ${bifrost}`
+        }
+        log("resolved Bifrost virtual key from 1Password")
       },
     }
   },

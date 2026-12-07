@@ -21,60 +21,58 @@
   // ponytail and i-have-adhd ship native opencode plugins in their repos;
   // they self-register their skills dirs and system-prompt rulesets.
   // Local hook ports live in ~/.config/opencode/plugins/ (auto-loaded).
-  //
-  // tincan-opencode is the receive half of Tin Can, by npm specifier so
-  // opencode keeps it current. A hand-copied plugin goes stale silently, and a
-  // stale one posts to a route that no longer runs messages.
   "plugin": [
-    "@brutalsystems/tincan-opencode",
     "file://{env:HOME}/.claude/plugins/marketplaces/ponytail/.opencode/plugins/ponytail.mjs",
     "file://{env:HOME}/.claude/plugins/marketplaces/i-have-adhd/.opencode/plugins/i-have-adhd.mjs"
   ],
 
   "mcp": {
-  "cloudflare-api": {
-      "type": "remote",
-      "url": "https://mcp.cloudflare.com/mcp"
-    },
-    "cloudflare-docs": {
-      "type": "remote",
-      "url": "https://docs.mcp.cloudflare.com/mcp"
-    },
-    "cloudflare-bindings": {
-      "type": "remote",
-      "url": "https://bindings.mcp.cloudflare.com/mcp"
-    },
-    "cloudflare-builds": {
-      "type": "remote",
-      "url": "https://builds.mcp.cloudflare.com/mcp"
-    },
-    "cloudflare-observability": {
-      "type": "remote",
-      "url": "https://observability.mcp.cloudflare.com/mcp"
-    },
-    "coolify": {
-      "type": "remote",
-      "url": "https://homelab.lsantos.me/mcp",
-      "headers": {
-        "Authorization": "Bearer REPLACED_AT_STARTUP_BY_SECRETS_PLUGIN"
-      }
-    },
-    "freecad": {
-      "type": "remote",
-      "url": "http://127.0.0.1:9876/mcp"
-    },
-    "obsidian": {
-      "type": "local",
-      "command": ["sh", "-c", "$HOME/.claude/bin/find-obsidian --mcp"]
-    },
     "playwright": {
       "type": "local",
       "command": ["npx", "-y", "@playwright/mcp@latest", "--headless"]
     },
+    // Bifrost MCP gateway. The secrets plugin replaces the bearer placeholder
+    // with the Bifrost virtual key from 1Password (Agents vault) at startup.
+    "coolify": {
+      "type": "remote",
+      "url": "https://bifrost.homelab.lsantos.me/mcp/coolifyrw",
+      "headers": { "Authorization": "Bearer REPLACED_AT_STARTUP_BY_SECRETS_PLUGIN" }
+    },
     "gitlab": {
       "type": "remote",
-      "url": "https://gitlab.com/api/v4/mcp",
-      "oauth": {}
+      "url": "https://bifrost.homelab.lsantos.me/mcp/gitlab",
+      "headers": { "Authorization": "Bearer REPLACED_AT_STARTUP_BY_SECRETS_PLUGIN" }
+    },
+    "github": {
+      "type": "remote",
+      "url": "https://bifrost.homelab.lsantos.me/mcp/github",
+      "headers": { "Authorization": "Bearer REPLACED_AT_STARTUP_BY_SECRETS_PLUGIN" }
+    },
+    "logflix": {
+      "type": "remote",
+      "url": "https://bifrost.homelab.lsantos.me/mcp/logflix",
+      "headers": { "Authorization": "Bearer REPLACED_AT_STARTUP_BY_SECRETS_PLUGIN" }
+    },
+    "context7": {
+      "type": "remote",
+      "url": "https://bifrost.homelab.lsantos.me/mcp/context7",
+      "headers": { "Authorization": "Bearer REPLACED_AT_STARTUP_BY_SECRETS_PLUGIN" }
+    },
+    "cloudflare": {
+      "type": "remote",
+      "url": "https://bifrost.homelab.lsantos.me/mcp/cloudflare",
+      "headers": { "Authorization": "Bearer REPLACED_AT_STARTUP_BY_SECRETS_PLUGIN" }
+    },
+    "obsidian-brainz": {
+      "type": "remote",
+      "url": "https://bifrost.homelab.lsantos.me/mcp/ai-brainz",
+      "headers": { "Authorization": "Bearer REPLACED_AT_STARTUP_BY_SECRETS_PLUGIN" }
+    },
+    // Default (personal) vault, read and write without delete_note.
+    "obsidian-default": {
+      "type": "remote",
+      "url": "https://bifrost.homelab.lsantos.me/mcp/default-wo",
+      "headers": { "Authorization": "Bearer REPLACED_AT_STARTUP_BY_SECRETS_PLUGIN" }
     },
     // Google Workspace official MCPs (Developer Preview).
     // Requires a Google Cloud project with the Gmail/Drive/Calendar APIs + MCP
@@ -103,15 +101,6 @@
         "clientId": "{env:GOOGLE_WORKSPACE_MCP_CLIENT_ID}",
         "clientSecret": "{env:GOOGLE_WORKSPACE_MCP_CLIENT_SECRET}"
       }
-    },
-    // Tin Can send half. Gives this session `peers`, `send_peer` and
-    // `message_log`. Needs the tincan-opencode plugin above to be reachable
-    // from other runtimes; without the MCP entry a session can listen but not
-    // speak, and neither failure is reported anywhere.
-    "tincan": {
-      "type": "local",
-      "command": ["tincan"],
-      "enabled": true
     },
     "rea": {
       "type": "local",
