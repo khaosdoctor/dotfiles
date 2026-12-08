@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Claude Code headersHelper for the Bifrost MCP gateway: prints the auth header as JSON.
+# Key stays in 1Password (Agents vault, "Tools Only Virtual Key - Bifrost"), never on disk.
+set -euo pipefail
+key=$("$HOME/.config/agents/agent-op" read 'op://Agents/l6s3cozsey3z5ynyshiwxfrdpu/credential')
+[ -n "$key" ] || { echo "bifrost-mcp-headers: empty key" >&2; exit 1; }
+jq -cn --arg k "$key" '{Authorization: ("Bearer " + $k)}'
