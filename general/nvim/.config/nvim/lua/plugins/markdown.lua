@@ -3,7 +3,11 @@ return {
     "iamcco/markdown-preview.nvim",
     cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
     ft = { "markdown" },
-    build = "cd ~/.local/share/nvim/lazy/markdown-preview.nvim/app && npm i",
+    -- prebuilt binary lands in app/bin (gitignored); `npm i` rewrote yarn.lock and blocked Lazy updates
+    build = function()
+      vim.cmd([[Lazy load markdown-preview.nvim]])
+      vim.fn["mkdp#util#install"]()
+    end,
     lazy = true,
     config = function()
       vim.g.mkdp_browser = "/Applications/Google\\ Chrome.app"
