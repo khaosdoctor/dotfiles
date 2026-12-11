@@ -77,7 +77,6 @@ return {
     priority = 1000,
   },
   { "eldritch-theme/eldritch.nvim", lazy = false, priority = 1000, opts = {} },
-  { "flazz/vim-colorschemes" },
   {
     "navarasu/onedark.nvim",
     config = function()
