@@ -7,7 +7,7 @@ description: >
   folder, a "notes/daily notes/" tree, or any path under ~/Documents/Obsidian.
   Covers required frontmatter (tags, aliases, createdAt, oneliner, updatedAt; no title),
   the deepest-child-only hierarchical tag rule, wikilink and alias link formats, file
-  naming, the filesystem-tools-over-MCP write rule, AI edit tracking
+  naming, the MCP-first (filesystem fallback) rule, AI edit tracking
   (meta/ai-assisted plus lastEditedByAI), image and asset handling, Templater
   templates in internal/templates/, and the absolute prohibition on writing or
   rewording journal content in daily notes. Companion references in this skill
@@ -75,14 +75,8 @@ This is idempotent and safe to run multiple times. It requires the `claude` CLI 
 - Find interesting connections, curiosities, and fun facts (but always ask before adding them)
 
 ### 2. File Operations
-- **NEVER** use MCP servers for creating or updating notes
-- **ALWAYS** use filesystem tools (Read, Write, Edit) for note modifications
-- Filesystem tools provide better diffs and version control integration
-- **MAY** use MCP servers for:
-  - Reading notes (when context search or Dataview queries are useful)
-  - Complex searches across many notes
-  - Obsidian-specific features (backlinks, graph queries)
-- For large operations, prefer GNU tools (find, grep) over MCP for performance
+- **ALWAYS** try the Obsidian MCP tools first (`obsidian_default_*` for the Default vault, `obsidian_brainz_*` for AI Brainz) for reading, searching, creating, editing, frontmatter, tags and moves
+- **FALL BACK** to filesystem tools (Read, Write, Edit, find, grep) only when no MCP tool covers the operation or the MCP call fails; say so in one line
 
 ### 3. Note Format and Structure
 - **FOLLOW** the existing format conventions in the vault exactly
@@ -242,10 +236,9 @@ See `cheatsheet.md` for quick reference of common patterns and conventions.
 ## Important Notes
 
 - **Detection**: This skill activates when `.obsidian/` folder is detected or vault structure is recognized
-- **Version Control**: Always use filesystem tools to get proper git diffs
+- **Tooling**: MCP first, filesystem tools as fallback
 - **Consistency**: When in doubt, look at similar existing notes for guidance
 - **User Style**: The user's voice and style should shine through - check daily notes for tone
-- **Efficiency**: For very large operations, consider GNU tools over MCP for better performance
 
 ## Safety Guidelines
 

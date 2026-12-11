@@ -196,19 +196,14 @@ lastEditedByAI: 2026-02-10T12:34:56Z  # ← Add if missing, update if exists
 ```
 Need to create/update a note?
 │
-├─ Use Filesystem tools ✅
-│  ├─ Read (to read notes)
-│  ├─ Write (to create notes)
-│  └─ Edit (to modify notes)
+├─ Use Obsidian MCP tools first ✅
+│  ├─ read_note / search_notes / query
+│  ├─ write_note (to create notes)
+│  └─ patch_note / update_frontmatter (to modify)
 │
-└─ Use MCP? Only for:
-   ├─ Reading with context search
-   ├─ Dataview queries
-   ├─ Complex searches across many notes
-   └─ Obsidian-specific features
-
-NEVER use MCP for creating/updating notes!
-(Filesystem gives better diffs)
+└─ Filesystem fallback (Read/Write/Edit) only when:
+   ├─ No MCP tool covers the operation
+   └─ The MCP call fails (say so in one line)
 ```
 
 ## Common Frontmatter Examples

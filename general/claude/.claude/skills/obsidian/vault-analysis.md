@@ -502,7 +502,7 @@ Note: Uses only the deepest child tags. Obsidian automatically links to parents.
 3. **Wikilinks freely** - Don't worry about missing targets
 4. **Research thoroughly** - Wikipedia + web search
 5. **Ask before adding** - Curiosities, inline tags, structural changes
-6. **Filesystem over MCP** - For creating/updating (better diffs)
+6. **MCP first** - Filesystem tools only as fallback
 7. **Filename = Title** - No `title` property, the filename carries it
 8. **No EM dashes** - Ever! Use regular hyphens
 9. **No dashed explanations** - Avoid text between dashes (AI pattern)
