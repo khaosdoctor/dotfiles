@@ -160,6 +160,7 @@ general/claude/.claude/cache
 general/claude/.claude/history.jsonl
 general/claude/.claude/shell-snapshots
 general/claude/.claude/sessions
+general/claude/.claude/session-env
 general/claude/.claude/projects/-home-multivac
 general/claude/.claude/plugins/install-counts-cache.json
 general/claude/.claude/plugins/blocklist.json
