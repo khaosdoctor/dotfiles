@@ -77,6 +77,19 @@
   :interval "60s"
   `date '+%A, %d of %B %Y'`)
 
+; only :height changes per frame; the style string changes only with cava-color
+(defwidget cava-bar [v o]
+  (box
+    :class "cava-bar"
+    :style "background-color: rgba(${cava-color},${o});"
+    :width 8
+    :height {v == 0 ? 2 : v * 4}
+    :valign "end"))
+
+; Fixed bars, no (for ...): a for-loop over a 30fps deflisten rebuilds every child
+; widget per frame and eww never frees them (elkowar/eww#794); the now-playing
+; windows grew to ~21 GB RSS in 23 days. The edge fade depends only on the bar
+; index, so it is written out here. Bar count must match bars= in cava-eww.conf.
 (defwidget cava-vis []
   (box
     :class "cava-container"
@@ -85,16 +98,36 @@
     :halign "center"
     :hexpand true
     :height 28
-    ; cava-color is otherwise only read inside the for-loop below, and eww does not
-    ; count that as demand, so its deflisten never starts. Naming it here does.
+    ; names cava-color in the window itself so its deflisten is sure to start
     :style "color: rgba(${cava-color},1);"
-    (for val in {cava-data ?: "[]"}
-      (box
-        :class "cava-bar"
-        :style "background-color: rgba(${cava-color},${val.o ?: '0.70'});"
-        :width 8
-        :height {val.v == 0 ? 2 : val.v * 4}
-        :valign "end"))))
+    (cava-bar :v {cava-data[0] ?: 0} :o "0.00")
+    (cava-bar :v {cava-data[1] ?: 0} :o "0.08")
+    (cava-bar :v {cava-data[2] ?: 0} :o "0.17")
+    (cava-bar :v {cava-data[3] ?: 0} :o "0.26")
+    (cava-bar :v {cava-data[4] ?: 0} :o "0.35")
+    (cava-bar :v {cava-data[5] ?: 0} :o "0.43")
+    (cava-bar :v {cava-data[6] ?: 0} :o "0.52")
+    (cava-bar :v {cava-data[7] ?: 0} :o "0.61")
+    (cava-bar :v {cava-data[8] ?: 0} :o "0.70")
+    (cava-bar :v {cava-data[9] ?: 0} :o "0.70")
+    (cava-bar :v {cava-data[10] ?: 0} :o "0.70")
+    (cava-bar :v {cava-data[11] ?: 0} :o "0.70")
+    (cava-bar :v {cava-data[12] ?: 0} :o "0.70")
+    (cava-bar :v {cava-data[13] ?: 0} :o "0.70")
+    (cava-bar :v {cava-data[14] ?: 0} :o "0.70")
+    (cava-bar :v {cava-data[15] ?: 0} :o "0.70")
+    (cava-bar :v {cava-data[16] ?: 0} :o "0.70")
+    (cava-bar :v {cava-data[17] ?: 0} :o "0.70")
+    (cava-bar :v {cava-data[18] ?: 0} :o "0.70")
+    (cava-bar :v {cava-data[19] ?: 0} :o "0.70")
+    (cava-bar :v {cava-data[20] ?: 0} :o "0.61")
+    (cava-bar :v {cava-data[21] ?: 0} :o "0.52")
+    (cava-bar :v {cava-data[22] ?: 0} :o "0.43")
+    (cava-bar :v {cava-data[23] ?: 0} :o "0.35")
+    (cava-bar :v {cava-data[24] ?: 0} :o "0.26")
+    (cava-bar :v {cava-data[25] ?: 0} :o "0.17")
+    (cava-bar :v {cava-data[26] ?: 0} :o "0.08")
+    (cava-bar :v {cava-data[27] ?: 0} :o "0.00")))
 
 (defwidget clock []
   (box
@@ -164,6 +197,7 @@
 ; ── Cava visualizer ────────────────────────────────────────
 
 (deflisten cava-data
+  :initial "[]"
   `~/.config/eww/scripts/cava-eww.sh`)
 
 ; deflisten, not defpoll: defpoll holds :initial until the first tick, so a 900s
