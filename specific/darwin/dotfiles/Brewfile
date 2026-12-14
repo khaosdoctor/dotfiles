@@ -46,6 +46,8 @@ brew "dive"
 brew "docker"
 # Docker CLI plugin for extended build capabilities with BuildKit
 brew "docker-buildx"
+# Isolated development environments using Docker
+brew "docker-compose"
 # Platform keystore credential helper for Docker
 brew "docker-credential-helper"
 # Collection of reusable C++ library artifacts developed at Facebook
@@ -296,4 +298,4 @@ mas "Tailscale", id: 1475387142
 mas "Xcode", id: 497799835
 go "cmd/go"
 go "cmd/gofmt"
-npm "obsidian-headless"
+npm "@agentclientprotocol/claude-agent-acp"
