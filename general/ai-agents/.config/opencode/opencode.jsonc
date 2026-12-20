@@ -211,5 +211,77 @@
       "~/.claude/bin/find-obsidian --vault*": "allow",
       "atuin daemon *": "allow"
     }
+  },
+  "provider": {
+    "magnitude": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Magnitude",
+      "options": {
+        "baseURL": "http://127.0.0.1:10100/inference/v1",
+        "apiKey": "magnitude-local"
+      },
+      "models": {
+        "hf:SC117/Qwen4-35B-A3B-abliterated-UD-GGUF/UD-Q2_K_XL/Qwen4-35B-A3B-abliterated-UD-Q2_K_XL-00001-of-00002.gguf": {
+          "name": "Qwen4 35B A3B abliterated UD",
+          "limit": {
+            "context": 98304,
+            "output": 24576
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "variants": {
+            "off": {
+              "reasoningEffort": "none"
+            },
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh"
+            }
+          }
+        },
+        "hf:SC117/Qwen4-35B-A3B-abliterated-UD-GGUF/UD-Q3_K_XL/Qwen4-35B-A3B-abliterated-UD-Q3_K_XL-00001-of-00002.gguf": {
+          "name": "Qwen4 35B A3B abliterated UD",
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "variants": {
+            "off": {
+              "reasoningEffort": "none"
+            },
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh"
+            }
+          }
+        }
+      }
+    }
   }
 }
