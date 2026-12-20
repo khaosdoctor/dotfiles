@@ -270,8 +270,6 @@ cask "kitty"
 cask "macfuse"
 # Reverse proxy, secure introspectable tunnels to localhost
 cask "ngrok"
-# Get up and running with large language models locally
-cask "ollama-app"
 # G-code generator for 3D printers
 cask "orcaslicer"
 # Client for Proton Drive
