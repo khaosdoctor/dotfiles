@@ -2,6 +2,7 @@
 1password-cli
 adobe-base-14-fonts
 age
+alsa-utils
 amd-ucode
 aquamarine
 atac
@@ -23,11 +24,10 @@ cava
 ccache
 clang
 claude-code
-claude-desktop-appimage
+claude-desktop
 cmake
 compsize
 copyq
-cosmic-session
 cpu-x
 cpupower
 crash
@@ -73,6 +73,7 @@ fuse-overlayfs
 fzf
 gcc-fortran
 gdlauncher-carbon-bin
+ghidra
 git
 git-lfs
 github-cli
@@ -102,7 +103,7 @@ handy
 hardinfo2
 hc-bin
 hdparm
-herdr-app-desktop-bin
+herdr-app-bin
 herdr-bin
 hivex
 hopper
@@ -120,6 +121,7 @@ hyprpolkitagent
 hyprutils
 icoutils
 iftop
+inetutils
 iotop
 iwd
 joyutils
@@ -148,6 +150,7 @@ localsend-bin
 lshw
 lsix
 luarocks
+magnitude-desktop
 makedumpfile
 man-db
 mangohud
@@ -180,7 +183,6 @@ nwg-bar
 nwg-displays
 nwg-look
 obsidian
-ollama-rocm
 onlyoffice-bin
 onnxruntime-rocm
 opencode
@@ -237,6 +239,7 @@ steam
 stl-thumb
 stow
 strace
+sunshine
 swaync
 systemctl-tui
 tailscale
