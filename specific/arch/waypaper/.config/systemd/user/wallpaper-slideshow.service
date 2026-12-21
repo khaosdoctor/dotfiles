@@ -1,7 +1,8 @@
 [Unit]
 Description=Rotate wallpapers with waypaper
 # Follow hyprpaper: stops with it, starts again when it comes back (crash, restart)
-PartOf=hyprpaper.service
+# Also stop with the session: hyprpaper can exit on its own at logout, which stops nothing else
+PartOf=hyprpaper.service graphical-session.target
 After=hyprpaper.service
 
 [Service]
