@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# agent-cleanup: list (and with --kill, stop) leftover shell processes a Claude
+# Code session started: every zsh/bash/sh the session spawned for its Bash tool
+# and everything under it, older than --min-age seconds. MCP servers (the
+# session's non-shell children) and the shell running this script are never
+# touched. Run by the SessionEnd hook with --kill; run it by hand to review.
+#
+# usage: agent-cleanup [--kill] [--quiet] [--min-age SECONDS] [--pid CLAUDE_PID]
+set -u
+
+kill=0 quiet=0 min_age=60 claude=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --kill) kill=1 ;;
+    --quiet) quiet=1 ;;
+    --min-age) min_age="$2"; shift ;;
+    --pid) claude="$2"; shift ;;
+    -h|--help) sed -n '2,8p' "$0"; exit 0 ;;
+    *) echo "agent-cleanup: unknown option $1" >&2; exit 2 ;;
+  esac
+  shift
+done
+
+say() { [ "$quiet" = 1 ] || echo "$@"; }
+
+# My own ancestor chain: never kill it.
+declare -A mine
+p=$$
+while [ -n "$p" ] && [ "$p" -gt 1 ]; do
+  mine[$p]=1
+  if [ -z "$claude" ] && [ "$(ps -o comm= -p "$p" 2>/dev/null)" = claude ]; then claude=$p; fi
+  p=$(ps -o ppid= -p "$p" 2>/dev/null | tr -d ' ')
+done
+[ -n "$claude" ] || { say "agent-cleanup: no claude ancestor found"; exit 0; }
+
+# Build parent -> children once.
+declare -A kids
+while read -r pid ppid; do kids[$ppid]+="$pid "; done < <(ps -eo pid=,ppid=)
+
+victims=()
+walk() {
+  local pid=$1 child
+  for child in ${kids[$pid]:-}; do walk "$child"; done
+  [ -n "${mine[$pid]:-}" ] || victims+=("$pid")
+}
+
+for child in ${kids[$claude]:-}; do
+  [ -n "${mine[$child]:-}" ] && continue # the command running us, pipes included
+  case "$(ps -o comm= -p "$child" 2>/dev/null)" in
+    zsh|bash|sh|dash) ;;
+    *) continue ;; # MCP servers and other session helpers
+  esac
+  age=$(ps -o etimes= -p "$child" 2>/dev/null | tr -d ' ')
+  [ -n "$age" ] && [ "$age" -ge "$min_age" ] && walk "$child"
+done
+
+if [ ${#victims[@]} -eq 0 ]; then say "agent-cleanup: nothing left over (claude $claude)"; exit 0; fi
+
+say "agent-cleanup: ${#victims[@]} leftover process(es) under claude $claude:"
+[ "$quiet" = 1 ] || ps -o pid=,etimes=,comm= -p "$(IFS=,; echo "${victims[*]}")" 2>/dev/null | sed 's/^/  /'
+
+[ "$kill" = 1 ] || { say "run with --kill to stop them"; exit 0; }
+kill -TERM "${victims[@]}" 2>/dev/null
+sleep 2
+left=()
+for v in "${victims[@]}"; do kill -0 "$v" 2>/dev/null && left+=("$v"); done
+[ ${#left[@]} -gt 0 ] && kill -KILL "${left[@]}" 2>/dev/null
+say "agent-cleanup: stopped ${#victims[@]} (${#left[@]} needed SIGKILL)"

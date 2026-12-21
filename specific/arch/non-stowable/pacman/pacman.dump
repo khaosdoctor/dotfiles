@@ -288,6 +288,7 @@ vulkan-mesa-layers
 vulkan-radeon
 vulkan-tools
 w3m
+wasm-pack
 waybar-git
 waypaper
 wev
