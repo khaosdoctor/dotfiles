@@ -66,7 +66,7 @@ For Obsidian vault conventions, note format, wikilinks, and frontmatter rules, r
 
 ## Writing as the user
 
-Anything written into the vault is the user's own voice. **Before drafting any prose** — work-note updates, suggested initiative descriptions, brag entries, diary entries — internalize the `avoid-tropes` and `voice` skills if they are not already loaded in this session. Strip corporate tropes, no em-dashes, no TTS filler ("uh"/"eh"/"um"), and match the user's register.
+Anything written into the vault is the user's own voice. **Before drafting any prose** — work-note updates, suggested initiative descriptions, brag entries — internalize the `avoid-tropes` and `voice` skills if they are not already loaded in this session. Strip corporate tropes, no em-dashes, no TTS filler ("uh"/"eh"/"um"), and match the user's register.
 
 ## Invocation
 
@@ -108,8 +108,7 @@ Once found, locate these key paths within the vault:
 - Work notes: `notes/work notes/`
 - Up-to-speed digests: `notes/work notes/automated summaries/`
 - Tracking note: `notes/tracking notes/What's going on at work.md`
-- Brag document: `notes/tracking notes/Brag Document.md`
-- Staff diary: `notes/tracking notes/Diary of a Staff Engineer.md` (read-only reference; never ingest or summarize)
+- Brag document: `notes/work notes/Brag Document.md`
 
 ## State
 
@@ -274,7 +273,7 @@ For each project that had an update, **confirm all changes before applying them*
 
 After updates are applied, review them against the **Competence Matrix Goals** section. For each update that could relate to a goal:
 - Suggest the connection: "Your update on **[Project]** could tie to your **[Goal Name]** goal — specifically the action about [action item]."
-- Ask if they want to add it to the **Brag Document** and/or the **Staff Diary**.
+- Ask if they want to add it to the **Brag Document**.
 - If yes, read the target note first to match its format, then append. Always confirm before writing.
 
 #### Step 9: Update state
@@ -300,7 +299,6 @@ When the user names a specific project:
 ## What NOT to Do
 
 - Do NOT send messages, post in Slack/email, modify calendar/drive, or open/comment on GitHub — every source is read-only.
-- Do NOT ingest or summarize `Diary of a Staff Engineer.md` (it's a destination only, on user request).
 - Do NOT add tasks on your own — ever, even inside a project note. Always propose them as a numbered list and wait for explicit approval before writing. Never touch the standalone **Other Tasks** section unless the user asks.
 - Do NOT change the format of existing entries — match what's already there.
 - Do NOT update notes, create new initiatives, or apply pre-filled updates without confirming first.
